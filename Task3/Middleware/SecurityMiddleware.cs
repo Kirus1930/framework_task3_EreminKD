@@ -1,3 +1,7 @@
+using Microsoft.AspNetCore.Http;
+using System.Threading.Tasks;
+using System.Linq;
+
 public class SecurityMiddleware
 {
     private readonly RequestDelegate _next;
