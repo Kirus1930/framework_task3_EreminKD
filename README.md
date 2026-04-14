@@ -11,7 +11,7 @@ dotnet build
 // Если решение собрано
 dotnet restore
 
-dotnet run -- --port=5000 --mode=dev
+dotnet run
 ```
 ```bash
 // Запуск тестов
@@ -110,19 +110,7 @@ Validate()
 
 * запуск в небезопасном состоянии
 
-7. Strategy
-Где используется:
-```
-Validate()
-```
-Mode (dev / prod)
-```
-
-Суть:
-
-Разное поведение приложения в зависимости от режима.
-
-8. Separation of Concerns
+7. Separation of Concerns
 ```
 ConfigService - конфигурация  
 Middleware - безопасность  
