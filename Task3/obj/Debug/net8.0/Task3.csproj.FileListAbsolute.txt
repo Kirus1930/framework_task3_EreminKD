@@ -1,0 +1,6 @@
+C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\obj\Debug\net8.0\Task3.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\obj\Debug\net8.0\Task3.AssemblyInfoInputs.cache
+C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\obj\Debug\net8.0\Task3.AssemblyInfo.cs
+C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\obj\Debug\net8.0\Task3.csproj.CoreCompileInputs.cache
+C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\obj\Debug\net8.0\Task3.MvcApplicationPartsAssemblyInfo.cache
