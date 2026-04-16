@@ -41,8 +41,10 @@ public class ConfigService
 
     private static void Validate(AppConfig config)
     {
-        if (config.Port < 1 || config.Port > 65535)
+        if (config.Port <= 0 || config.Port > 65535)
+        {
             throw new Exception("Invalid port");
+        }
 
         if (config.Mode != "dev" && config.Mode != "prod")
             throw new Exception("Invalid mode");
