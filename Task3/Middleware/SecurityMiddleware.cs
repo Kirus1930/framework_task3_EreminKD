@@ -17,6 +17,15 @@ public class SecurityMiddleware
 
     public async Task Invoke(HttpContext context)
     {
+        var origin = context.Request.Headers["Origin"].ToString();
+
+        if (!string.IsNullOrEmpty(origin) && !_config.AllowedOrigins.Contains(origin))
+        {
+            context.Response.StatusCode = 403;
+            await context.Response.WriteAsync("Forbidden");
+            return;
+        }
+
         var ip = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
 
         if (!_rateLimiter.IsAllowed(ip))
@@ -25,22 +34,6 @@ public class SecurityMiddleware
             await context.Response.WriteAsync("Too many requests");
             return;
         }
-
-        var origin = context.Request.Headers["Origin"].ToString();
-        if (!string.IsNullOrEmpty(origin) && !_config.AllowedOrigins.Contains(origin))
-        {
-            context.Response.StatusCode = 403;
-            await context.Response.WriteAsync("Forbidden origin");
-            return;
-        }
-
-        context.Response.OnStarting(() =>
-        {
-            context.Response.Headers["X-Frame-Options"] = "DENY";
-            context.Response.Headers["Cache-Control"] = "no-store";
-            context.Response.Headers["X-Content-Type-Options"] = "nosniff";
-            return Task.CompletedTask;
-        });
 
         await _next(context);
     }
