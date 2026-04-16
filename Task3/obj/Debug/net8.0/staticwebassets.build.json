@@ -1,1 +1,11 @@
-{"Version":1,"Hash":"qfFLroPAuxfqSK2b/wYJrontkMTb2de/TQpmajPpnjU=","Source":"Task3","BasePath":"/","Mode":"Root","ManifestType":"Build","ReferencedProjectsConfiguration":[],"DiscoveryPatterns":[],"Assets":[],"Endpoints":[]}
+{
+  "Version": 1,
+  "Hash": "8PZXrRW86+G1fOYF1VhoOLKt1s21E2fiPSj8pfhyhok=",
+  "Source": "Task3",
+  "BasePath": "_content/Task3",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
