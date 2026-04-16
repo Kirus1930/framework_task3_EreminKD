@@ -28,4 +28,24 @@ public class ConfigTests
 
         Assert.Equal(7000, result.Port);
     }
+
+    [Fact]
+    public void InvalidConfigThrows()
+    {
+        var inMemory = new Dictionary<string, string>
+        {
+            {"AppConfig:Port", "-1"},
+            {"AppConfig:Mode", "dev"},
+            {"AppConfig:RateLimitPerMinute", "10"},
+            {"AppConfig:AllowedOrigins:0", "http://localhost"}
+        };
+
+        var config = new ConfigurationBuilder()
+            .AddInMemoryCollection(inMemory)
+            .Build();
+
+        Assert.Throws<Exception>(() =>
+            ConfigService.Load(new string[] {}, config)
+        );
+    }
 }
