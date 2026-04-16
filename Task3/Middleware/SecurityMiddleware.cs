@@ -34,10 +34,14 @@ public class SecurityMiddleware
             return;
         }
 
-        await _next(context);
+        context.Response.OnStarting(() =>
+        {
+            context.Response.Headers["X-Frame-Options"] = "DENY";
+            context.Response.Headers["Cache-Control"] = "no-store";
+            context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+            return Task.CompletedTask;
+        });
 
-        context.Response.Headers["X-Frame-Options"] = "DENY";
-        context.Response.Headers["Cache-Control"] = "no-store";
-        context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+        await _next(context);
     }
 }
