@@ -17,7 +17,7 @@ public class SecurityMiddleware
 
     public async Task Invoke(HttpContext context)
     {
-        var ip = context.Connection.RemoteIpAddress?.ToString();
+        var ip = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
 
         if (!_rateLimiter.IsAllowed(ip))
         {
