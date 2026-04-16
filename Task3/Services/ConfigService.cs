@@ -7,8 +7,8 @@ using System.Text.RegularExpressions;
 public class AppConfig
 {
     public int Port { get; set; }
-    public string Mode { get; set; }
-    public List<string> AllowedOrigins { get; set; }
+    public string Mode { get; set; } = "prod";
+    public List<string> AllowedOrigins { get; set; } = new();
     public int RateLimitPerMinute { get; set; }
 }
 
@@ -18,6 +18,11 @@ public class ConfigService
     {
         var config = configuration.GetSection("AppConfig").Get<AppConfig>();
 
+        if (config == null)
+        {
+            throw new Exception("Config is null");
+        }
+        
         var envPort = Environment.GetEnvironmentVariable("PORT");
         if (!string.IsNullOrEmpty(envPort))
             config.Port = int.Parse(envPort);
