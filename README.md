@@ -121,8 +121,7 @@ Tests - проверка
 
 ### Пример запуска:
 ```bash
-PS C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3> dotnet run
- [C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\Task3.csproj]
+PS C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3> dotnet run    
 info: Microsoft.Hosting.Lifetime[14]
       Now listening on: http://localhost:5000
 info: Microsoft.Hosting.Lifetime[0]
@@ -140,39 +139,45 @@ info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
 info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
       Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String[], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
 info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
-      Executed action ItemsController.Get (Task3) in 90.9496ms
+      Executed action ItemsController.Get (Task3) in 60.0325ms
 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'ItemsController.Get (Task3)'
-info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
 # Переходим по адресу: http://localhost:5000/items
-      Request finished HTTP/1.1 GET http://localhost:5000/items - 200 - application/json;+charset=utf-8 256.2517ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5000/items - 200 - application/json;+charset=utf-8 196.6426ms
 info: Microsoft.Hosting.Lifetime[0]
       Application is shutting down...
-PS C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3> 
+PS C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3>
 ```
 
 ### Пример тестирования:
 ```bash
 PS C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3.Tests> dotnet test   
 Восстановление завершено (0,5 с)
-  Task3 net8.0 успешно выполнено с предупреждениями (8) (0,7 с) → C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\bin\Debug\net8.0\Task3.dll
-    C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\Services\ConfigService.cs(10,19): warning CS8618: свойство "Mode", не допускающий значения NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения свойство, допускающего значение NULL.
-    C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\Services\ConfigService.cs(11,25): warning CS8618: свойство "AllowedOrigins", не допускающий значения NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения свойство, допускающего значение NULL.
-    C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\Middleware\SecurityMiddleware.cs(22,37): warning CS8604: Возможно, аргумент-ссылка, допускающий значение NULL, для параметра "ip" в "bool RateLimiterService.IsAllowed(string ip)".
-    C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\Services\ConfigService.cs(23,13): warning CS8602: Разыменование вероятной пустой ссылки.
-    C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\Services\ConfigService.cs(27,13): warning CS8602: Разыменование вероятной пустой ссылки.
-    C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\Services\ConfigService.cs(32,17): warning CS8602: Разыменование вероятной пустой ссылки.
-    C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\Services\ConfigService.cs(35,17): warning CS8602: Разыменование вероятной пустой ссылки.
-    C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\Services\ConfigService.cs(38,18): warning CS8604: Возможно, аргумент-ссылка, допускающий значение NULL, для параметра "config" в "void ConfigService.Validate(AppConfig config)".
+  Task3 net8.0 успешно выполнено (0,8 с) → C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\bin\Debug\net8.0\Task3.dll
   Task3.Tests net8.0 успешно выполнено (0,4 с) → bin\Debug\net8.0\Task3.Tests.dll
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.0.1+5ebf84cd75 (64-bit .NET 8.0.25)
-[xUnit.net 00:00:00.06]   Discovering: Task3.Tests
-[xUnit.net 00:00:00.09]   Discovered:  Task3.Tests
-[xUnit.net 00:00:00.09]   Starting:    Task3.Tests
-[xUnit.net 00:00:00.20]   Finished:    Task3.Tests
-  Task3.Tests (тест) net8.0 успешно выполнено (1,0 с)
+[xUnit.net 00:00:00.07]   Discovering: Task3.Tests
+[xUnit.net 00:00:00.10]   Discovered:  Task3.Tests
+[xUnit.net 00:00:00.10]   Starting:    Task3.Tests
+[xUnit.net 00:00:00.31]     ConfigTests.InvalidConfigThrows [FAIL]
+[xUnit.net 00:00:00.31]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.31]       Expected: typeof(System.Exception)
+[xUnit.net 00:00:00.31]       Stack Trace:
+[xUnit.net 00:00:00.31]         C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3.Tests\ConfigTests.cs(47,0): at ConfigTests.InvalidConfigThrows()
+[xUnit.net 00:00:00.31]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+[xUnit.net 00:00:00.31]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.31]   Finished:    Task3.Tests
+  Task3.Tests (тест) net8.0 сбой с ошибками (1) (1,2 с)
+    C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3.Tests\ConfigTests.cs(47): error TESTERROR: 
+      ConfigTests.InvalidConfigThrows (3ms): Сообщение об ошибке: Assert.Throws() Failure: No exception was thrown
+      Expected: typeof(System.Exception)
+      Трассировка стека:
+         at ConfigTests.InvalidConfigThrows() in C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3.Tests\Conf
+      igTests.cs:line 47
+         at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+         at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 
-Сводка теста: всего: 2; сбой: 0; успешно: 2; пропущено: 0; длительность: 1,0 с
-Сборка успешно выполнено с предупреждениями (8) через 3,2 с
-PS C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3.Tests>
+Сводка теста: всего: 7; сбой: 1; успешно: 6; пропущено: 0; длительность: 1,1 с
+Сборка сбой с ошибками (1) через 3,4 с
 ```
