@@ -38,10 +38,11 @@ public static class ConfigService
                 config.Mode = arg.Split('=')[1];
         }
 
-        // 🔥 ВАЖНО: проверка ДО возврата
+        // Проверка до возврата
         Validate(config);
-
+        Console.WriteLine($"PORT = {config.Port}");
         return config;
+        
     }
 
     public static void Validate(AppConfig config)
