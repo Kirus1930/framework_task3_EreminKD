@@ -152,32 +152,19 @@ PS C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3>
 
 ### Пример тестирования:
 ```bash
-PS C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3.Tests> dotnet test   
-Восстановление завершено (0,5 с)
-  Task3 net8.0 успешно выполнено (0,8 с) → C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\bin\Debug\net8.0\Task3.dll
-  Task3.Tests net8.0 успешно выполнено (0,4 с) → bin\Debug\net8.0\Task3.Tests.dll
+PS C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3.Tests> dotnet test
+Восстановление завершено (0,8 с)
+  Task3 net8.0 успешно выполнено (1,2 с) → C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3\bin\Debug\net8.0\Task3.dll
+  Task3.Tests net8.0 успешно выполнено (0,5 с) → bin\Debug\net8.0\Task3.Tests.dll
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.0.1+5ebf84cd75 (64-bit .NET 8.0.25)
-[xUnit.net 00:00:00.07]   Discovering: Task3.Tests
-[xUnit.net 00:00:00.10]   Discovered:  Task3.Tests
-[xUnit.net 00:00:00.10]   Starting:    Task3.Tests
-[xUnit.net 00:00:00.31]     ConfigTests.InvalidConfigThrows [FAIL]
-[xUnit.net 00:00:00.31]       Assert.Throws() Failure: No exception was thrown
-[xUnit.net 00:00:00.31]       Expected: typeof(System.Exception)
-[xUnit.net 00:00:00.31]       Stack Trace:
-[xUnit.net 00:00:00.31]         C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3.Tests\ConfigTests.cs(47,0): at ConfigTests.InvalidConfigThrows()
-[xUnit.net 00:00:00.31]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
-[xUnit.net 00:00:00.31]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.11]   Discovering: Task3.Tests
+[xUnit.net 00:00:00.15]   Discovered:  Task3.Tests
+[xUnit.net 00:00:00.15]   Starting:    Task3.Tests
+PORT = 7000
 [xUnit.net 00:00:00.31]   Finished:    Task3.Tests
-  Task3.Tests (тест) net8.0 сбой с ошибками (1) (1,2 с)
-    C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3.Tests\ConfigTests.cs(47): error TESTERROR: 
-      ConfigTests.InvalidConfigThrows (3ms): Сообщение об ошибке: Assert.Throws() Failure: No exception was thrown
-      Expected: typeof(System.Exception)
-      Трассировка стека:
-         at ConfigTests.InvalidConfigThrows() in C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3.Tests\Conf
-      igTests.cs:line 47
-         at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
-         at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Task3.Tests (тест) net8.0 успешно выполнено (1,5 с)
 
-Сводка теста: всего: 7; сбой: 1; успешно: 6; пропущено: 0; длительность: 1,1 с
-Сборка сбой с ошибками (1) через 3,4 с
+Сводка теста: всего: 7; сбой: 0; успешно: 7; пропущено: 0; длительность: 1,5 с
+Сборка успешно выполнено через 4,9 с
+PS C:\Users\Kiril\Documents\GitHub\framework_task3_EreminKD\Task3.Tests> 
 ```
