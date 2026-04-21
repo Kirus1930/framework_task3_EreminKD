@@ -12,58 +12,53 @@ public class AppConfig
     public int RateLimitPerMinute { get; set; }
 }
 
-public class ConfigService
+public static class ConfigService
 {
     public static AppConfig Load(string[] args, IConfiguration configuration)
     {
-        var config = configuration.GetSection("AppConfig").Get<AppConfig>();
+        var config = new AppConfig();
 
-        if (config == null)
+        // Из файла
+        configuration.Bind("AppConfig", config);
+
+        // Из env
+        var portEnv = Environment.GetEnvironmentVariable("PORT");
+        if (!string.IsNullOrEmpty(portEnv))
         {
-            throw new Exception("Config is null");
+            config.Port = int.Parse(portEnv);
         }
-        
-        var envPort = Environment.GetEnvironmentVariable("PORT");
-        if (!string.IsNullOrEmpty(envPort))
-            config.Port = int.Parse(envPort);
 
-        var envMode = Environment.GetEnvironmentVariable("MODE");
-        if (!string.IsNullOrEmpty(envMode))
-            config.Mode = envMode;
-
+        // 3. из CLI
         foreach (var arg in args)
         {
             if (arg.StartsWith("--port="))
-                config.Port = int.Parse(arg.Split("=")[1]);
+                config.Port = int.Parse(arg.Split('=')[1]);
 
             if (arg.StartsWith("--mode="))
-                config.Mode = arg.Split("=")[1];
+                config.Mode = arg.Split('=')[1];
         }
 
+        // 🔥 ВАЖНО: проверка ДО возврата
         Validate(config);
+
         return config;
     }
 
-    private static void Validate(AppConfig config)
+    public static void Validate(AppConfig config)
     {
+        if (config == null)
+            throw new Exception("Config is null");
+
         if (config.Port <= 0 || config.Port > 65535)
-        {
             throw new Exception("Invalid port");
-        }
 
-        if (config.Mode != "dev" && config.Mode != "prod")
-            throw new Exception("Invalid mode");
+        if (string.IsNullOrWhiteSpace(config.Mode))
+            throw new Exception("Mode is required");
 
-        if (config.AllowedOrigins == null || !config.AllowedOrigins.Any())
-            throw new Exception("AllowedOrigins required");
+        if (config.AllowedOrigins == null || config.AllowedOrigins.Count == 0)
+            throw new Exception("AllowedOrigins must not be empty");
 
         if (config.RateLimitPerMinute <= 0)
-            throw new Exception("Invalid rate limit");
-
-        foreach (var origin in config.AllowedOrigins)
-        {
-            if (!Regex.IsMatch(origin, @"^https?:\/\/"))
-                throw new Exception($"Invalid origin: {origin}");
-        }
+            throw new Exception("RateLimit must be positive");
     }
 }
