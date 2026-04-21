@@ -44,8 +44,13 @@ public class ConfigTests
             .AddInMemoryCollection(inMemory)
             .Build();
 
-        Assert.Throws<Exception>(() =>
-            ConfigService.Load(new string[] {}, config)
+        Assert.Throws<Exception>(() => ConfigService.Validate(new AppConfig
+            {
+                Port = -1,
+                Mode = "dev",
+                AllowedOrigins = new List<string> { "http://localhost" },
+                RateLimitPerMinute = 10
+            })
         );
     }
 }
